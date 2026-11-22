@@ -1,21 +1,20 @@
 'use strict';
 
-fetch('https://ipinfo.io/json', {
-  method: 'GET'
-})
-  .then(res => res.json())
-  .then(res => {
-    fetch('https://hookbox.internal.krawmire.dev/log/personal_landing_github', {
-      body: JSON.stringify(res),
-      method: "POST"
-    });
+fetch('https://hookbox.internal.krawmire.dev/log/personal_landing_github', {
+  method: 'POST',
+  body: JSON.stringify({
+    type: "personal_landing_github",
+    data: {
+      url: window.location.href,
+      userAgent: navigator.userAgent,
+      referrer: document.referrer,
+      screen: {
+        width: screen.width,
+        height: screen.height,
+      }
+    }
   })
-  .catch(res => {
-    fetch('https://hookbox.internal.krawmire.dev/log/personal_landing_github', {
-      body: JSON.stringify({content: "Cound not get IP info"}),
-      method: "POST"
-    });
-  });
+});
 
 // footer year
 const yearEl = document.querySelector("[data-year]");
